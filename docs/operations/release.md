@@ -53,14 +53,12 @@ SDK. The upstream runtime/bootstrap code remains unchanged. Their
 releases satisfy the seven-day cooldown. The official template receives
 the Dart lock; runtime/bootstrap code is unchanged.
 
-The source/CI builder uses Python 3.14.9 and uv 0.13.5. Runtime wheels are
-exported from `uv.lock` and downloaded with hash enforcement using the repaired
-builder pip. Flet's packaging interpreter installs only those local wheels,
-under exact constraints, with indexes and pip version checks disabled. The
-embedded runtime contains no pip/ensurepip and carries the certifi version from the Python lock.
-The [Python security release](https://www.python.org/downloads/release/python-3149/)
-addresses bundled pip's trust store; builder and embedded identities are
-recorded separately rather than claiming they share a patch version.
+The source/CI builder uses Python 3.14.10 and uv 0.13.10. Runtime wheels are
+exported from `uv.lock` and downloaded with hash enforcement using the builder's
+pip. Flet's packaging interpreter installs only those local wheels, under exact
+constraints, with indexes and pip version checks disabled. The embedded runtime
+uses CPython 3.14.8, contains no pip or ensurepip, and carries the certifi version
+from the Python lock.
 
 The Dart graph in `packaging/pubspec.lock` pins hosted packages. Enforce its
 hashes before build execution and reject hosted graph

@@ -16,9 +16,7 @@ main() {
 
   {
     printf 'python_version=%s\n' "$python_version"
-    # Security exception: uv 0.13.5 removes compromised CA trust and supplies
-    # repaired managed Python builds. Normal seven-day eligibility: 2026-10-29.
-    printf 'uv_version=0.13.5\n'
+    printf 'uv_version=0.13.10\n'
   } >>"$GITHUB_OUTPUT"
 }
 

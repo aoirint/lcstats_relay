@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Python 3.14.9, matching `.python-version`
+- Python 3.14.10, matching `.python-version`
 - [uv](https://docs.astral.sh/uv/)
 - [APM](https://github.com/microsoft/apm) for repository-local Agent Skills
 
